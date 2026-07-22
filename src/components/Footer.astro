@@ -1,6 +1,8 @@
 ---
 import { Image } from "astro:assets";
 import logo from "../assets/logo.png";
+import SocialLinks from "./SocialLinks.astro";
+import { links } from "../data/links";
 ---
 
 <footer class="relative overflow-hidden bg-charcoal text-white">
@@ -10,13 +12,21 @@ import logo from "../assets/logo.png";
         <Image src={logo} alt="UTM Urbanism Club logo" width={80} height={80} class="size-10" />
         <span class="text-lg font-bold">UTM Urbanism Club</span>
       </div>
-      <a href="#" class="text-sm text-white/60 transition-colors hover:text-white">Privacy Policy</a>
+      <SocialLinks />
     </div>
 
     <p class="mt-6 max-w-md text-sm text-white/60">
       Fighting for a more walkable, transit-oriented, and sustainable Mississauga. Built by
       students, for the community.
     </p>
+
+    <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/10 pt-6 text-sm text-white/40">
+      <a href="#" class="transition-colors hover:text-white/70">Privacy Policy</a>
+      <a href="/our-work" class="transition-colors hover:text-white/70">Our Work</a>
+      <a href={links.linktree} class="transition-colors hover:text-white/70">
+        Prefer one link for everything? See our Linktree
+      </a>
+    </div>
   </div>
 
   <div class="flex h-2">

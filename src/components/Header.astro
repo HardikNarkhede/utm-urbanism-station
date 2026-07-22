@@ -3,23 +3,32 @@ import { Image } from "astro:assets";
 import logo from "../assets/logo.png";
 import { links } from "../data/links";
 
-const navItems = [
-  { label: "Our Story", href: "#our-story" },
-  { label: "Missions", href: "#focus-areas" },
-  { label: "Community", href: "#community" },
-  { label: "Merch", href: "#merch" },
+// in-page anchors (scroll the homepage) vs. actual pages — kept separate so
+// the nav can visually distinguish "jump to a section" from "go to a page"
+const sectionLinks = [
+  { label: "Our Story", href: "/#our-story" },
+  { label: "Missions", href: "/#focus-areas" },
+  { label: "Community", href: "/#community" },
+  { label: "Merch", href: "/#merch" },
 ];
+const pageLinks = [{ label: "Our Work", href: "/our-work" }];
 ---
 
 <header class="sticky top-0 z-50 border-b border-charcoal/10 bg-cream/95 backdrop-blur">
   <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-    <a href="#top" class="flex items-center gap-2 font-bold">
+    <a href="/" class="flex items-center gap-2 font-bold">
       <Image src={logo} alt="UTM Urbanism Club logo" width={80} height={80} class="size-9" />
       UTM Urbanism
     </a>
 
     <nav class="hidden items-center gap-8 text-sm font-medium text-charcoal/80 md:flex">
-      {navItems.map((item) => (
+      {sectionLinks.map((item) => (
+        <a href={item.href} class="transition-colors hover:text-charcoal">
+          {item.label}
+        </a>
+      ))}
+      <span class="h-5 w-px bg-charcoal/15"></span>
+      {pageLinks.map((item) => (
         <a href={item.href} class="transition-colors hover:text-charcoal">
           {item.label}
         </a>
@@ -44,7 +53,13 @@ const navItems = [
           </svg>
         </summary>
         <nav class="absolute right-0 top-12 flex w-48 flex-col gap-1 rounded-2xl border border-charcoal/10 bg-white p-3 text-sm font-medium text-charcoal/80 shadow-lg">
-          {navItems.map((item) => (
+          {sectionLinks.map((item) => (
+            <a href={item.href} class="rounded-lg px-3 py-2 transition-colors hover:bg-cream">
+              {item.label}
+            </a>
+          ))}
+          <hr class="my-1 border-charcoal/10" />
+          {pageLinks.map((item) => (
             <a href={item.href} class="rounded-lg px-3 py-2 transition-colors hover:bg-cream">
               {item.label}
             </a>

@@ -1,0 +1,28 @@
+---
+import Icon from "./Icon.astro";
+import { links } from "../data/links";
+
+const socials = [
+  { label: "Instagram", href: links.instagram, kind: "icon" as const, icon: "instagram" as const },
+  { label: "Discord", href: links.discord, kind: "icon" as const, icon: "discord" as const },
+  { label: "X", href: links.twitter, kind: "text" as const, text: "X" },
+  { label: "TikTok", href: links.tiktok, kind: "text" as const, text: "TT" },
+  { label: "LinkedIn", href: links.linkedin, kind: "text" as const, text: "in" },
+];
+---
+
+<div class="flex items-center gap-2">
+  {socials.map((social) => (
+    <a
+      href={social.href}
+      aria-label={social.label}
+      class="flex size-9 items-center justify-center rounded-full text-white/70 ring-1 ring-white/15 transition-colors hover:text-white hover:ring-white/30"
+    >
+      {social.kind === "icon" ? (
+        <Icon name={social.icon} class="size-4" />
+      ) : (
+        <span class="text-xs font-bold">{social.text}</span>
+      )}
+    </a>
+  ))}
+</div>

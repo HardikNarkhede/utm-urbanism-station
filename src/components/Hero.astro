@@ -1,8 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import Icon from "./Icon.astro";
 import clubPhoto from "../assets/club-photo.png";
-import { links } from "../data/links";
 ---
 
 <section id="top" class="bg-white">
@@ -22,13 +20,6 @@ import { links } from "../data/links";
           class="rounded-full bg-teal px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-teal-dark"
         >
           Access Resource Hub
-        </a>
-        <a
-          href={links.discord}
-          class="flex items-center gap-2 rounded-full border border-charcoal/15 px-6 py-3 text-sm font-semibold text-charcoal transition-colors hover:bg-charcoal/5"
-        >
-          <Icon name="discord" class="size-4" />
-          Join Discord
         </a>
       </div>
     </div>

@@ -1,0 +1,81 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Icon from "../components/Icon.astro";
+import { initiatives, reports, press } from "../data/our-work";
+---
+
+<Layout title="Our Work — UTM Urbanism" description="Survey reports, press coverage, and ongoing initiatives from the UTM Urbanism Club.">
+  <Header />
+  <main class="bg-white">
+    <div class="mx-auto max-w-6xl px-6 py-16">
+      <h1 class="text-4xl font-extrabold text-charcoal">Our Work</h1>
+      <p class="mt-4 max-w-2xl text-lg text-charcoal/70">
+        A record of the surveys, reports, and advocacy that back up what we bring to the city
+        and the university — from commuter data to conversations with council.
+      </p>
+
+      <section class="mt-14">
+        <h2 class="mb-6 inline-block border-b-2 border-orange pb-2 text-sm font-bold uppercase tracking-wide text-charcoal">
+          Ongoing Initiatives
+        </h2>
+        <div class="flex flex-col gap-4">
+          {initiatives.map((item) => (
+            <a
+              href={item.href}
+              class="flex items-center justify-between gap-4 rounded-2xl border-l-4 border-teal bg-white px-6 py-5 shadow-sm ring-1 ring-charcoal/5 transition-colors hover:bg-cream/40"
+            >
+              <span>
+                <span class="block font-bold text-charcoal">{item.title}</span>
+                <span class="block text-sm text-charcoal/60">{item.description}</span>
+              </span>
+              <Icon name="external-link" class="size-4 shrink-0 text-charcoal/40" />
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section class="mt-14">
+        <h2 class="mb-6 inline-block border-b-2 border-orange pb-2 text-sm font-bold uppercase tracking-wide text-charcoal">
+          Survey Reports
+        </h2>
+        <div class="flex flex-col gap-4">
+          {reports.map((item) => (
+            <a
+              href={item.href}
+              class="flex items-center justify-between gap-4 rounded-2xl border-l-4 border-maroon bg-white px-6 py-5 shadow-sm ring-1 ring-charcoal/5 transition-colors hover:bg-cream/40"
+            >
+              <span>
+                <span class="block font-bold text-charcoal">{item.title}</span>
+                <span class="block text-sm text-charcoal/60">{item.date}</span>
+              </span>
+              <Icon name="external-link" class="size-4 shrink-0 text-charcoal/40" />
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section class="mt-14">
+        <h2 class="mb-6 inline-block border-b-2 border-orange pb-2 text-sm font-bold uppercase tracking-wide text-charcoal">
+          In the Press
+        </h2>
+        <div class="flex flex-col gap-4">
+          {press.map((item) => (
+            <a
+              href={item.href}
+              class="flex items-center justify-between gap-4 rounded-2xl border-l-4 border-gold bg-white px-6 py-5 shadow-sm ring-1 ring-charcoal/5 transition-colors hover:bg-cream/40"
+            >
+              <span>
+                <span class="block font-bold text-charcoal">{item.title}</span>
+                <span class="block text-sm text-charcoal/60">{item.date}</span>
+              </span>
+              <Icon name="external-link" class="size-4 shrink-0 text-charcoal/40" />
+            </a>
+          ))}
+        </div>
+      </section>
+    </div>
+  </main>
+  <Footer />
+</Layout>

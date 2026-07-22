@@ -1,8 +1,9 @@
 # UTM Urbanism
 
-The UTM Urbanism club website — a single-page site that acts as a "gateway" to
-the club's Discord, Google Forms (commuter survey, membership, feedback,
-etc.), and merch drops.
+The UTM Urbanism club website — a mostly single-page site that acts as a
+"gateway" to the club's Discord, Google Forms (commuter survey, membership,
+feedback, etc.), merch drops, and social media, plus a second page
+(`/our-work`) for past survey reports and press coverage.
 
 Built with [Astro](https://docs.astro.build) + [Tailwind CSS](https://tailwindcss.com).
 No backend, no database — everything is static and just links out to
@@ -27,7 +28,9 @@ npm run preview   # serves the built dist/ folder locally, to sanity-check a bui
 
 ```
 src/
-  pages/index.astro       # the homepage — imports and orders all the sections below
+  pages/
+    index.astro             # the homepage — imports and orders all the sections below
+    our-work.astro           # "/our-work" page: survey reports, press coverage, initiatives
   layouts/Layout.astro     # shared <head>: page title, favicon, font
   components/
     Header.astro           # top nav bar + logo + "Join Us" button
@@ -36,10 +39,12 @@ src/
     FocusAreas.astro        # the 3 cards (Commuter Surveys / Direct Advocacy / Sustainable Design)
     CommunityMerch.astro    # Discord callout + merch pre-order card
     ResourceHub.astro       # the list of links to Google Forms etc.
-    Footer.astro            # bottom bar
+    Footer.astro            # bottom bar + social links + Linktree mention
+    SocialLinks.astro        # Instagram/Discord/X/TikTok/LinkedIn icon row, used in the footer
     Icon.astro              # small shared component for inline icons
   data/
-    links.ts                # every external URL (Discord, forms, merch) in one place
+    links.ts                # every external URL (Discord, forms, merch, socials) in one place
+    our-work.ts               # list of past survey reports / press mentions / initiatives
   assets/
     logo.png                 # club logo (used in header, footer, and favicon)
     club-photo.png            # hero photo
@@ -47,9 +52,13 @@ src/
     global.css                # color palette and font, defined once for the whole site
 ```
 
-Each section of the page is its own component file, and `index.astro` just
+Each section of the homepage is its own component file, and `index.astro` just
 lists them in order. To reorder sections, change the order of `<Component />`
 tags in `src/pages/index.astro`. To remove a section, delete its line there.
+
+Note that `Header.astro`'s nav links use `/#section-id` (not just `#section-id`)
+so they still work when you're on a page other than the homepage, like
+`/our-work`. If you add anchors to other sections, follow the same pattern.
 
 ## Contributing changes
 
@@ -63,19 +72,30 @@ should need to touch to point the site at a real form or invite:
 
 ```ts
 export const links = {
-  discord: "#",          // Discord invite link
-  joinUs: "#",             // header "Join Us" button
-  ccrVolunteer: "#",        // CCR volunteer sign-up
-  merchDrop: "#",            // merch pre-order store/form
-  commuterSurvey: "#",        // Winter commuter survey Google Form
-  tattlePresident: "#",         // anonymous feedback Google Form
-  membership: "#",               // official membership Google Form
-  serviceInfo: "#",                // 110 weekend service info page
+  discord: "https://discord.gg/...",   // Discord invite link
+  joinUs: "https://forms.gle/...",       // header "Join Us" button
+  ccrVolunteer: "https://forms.gle/...",  // CCR volunteer sign-up
+  merchDrop: "https://forms.gle/...",       // merch pre-order store/form
+  commuterSurvey: "https://docs.google.com/forms/...", // commuter survey Google Form
+  tattlePresident: "https://docs.google.com/forms/...", // anonymous feedback Google Form
+  membership: "https://forms.gle/...",       // official membership Google Form
+  serviceInfo: "https://www.mississauga.ca/...", // weekend service info page
+
+  // socials — shown as icons in the footer
+  instagram: "https://www.instagram.com/utmurbanism/",
+  tiktok: "https://www.tiktok.com/@utmurbanism",
+  twitter: "https://x.com/utmurbanism",
+  linkedin: "https://ca.linkedin.com/company/utm-urbanism-club",
+  linktree: "https://linktr.ee/utmurbanism", // linked subtly in the footer
+
+  desiredPaths: "https://docs.google.com/forms/...", // used on /our-work
 };
 ```
 
-Replace the `"#"` placeholders with real URLs (in quotes) and every button/card
-that uses that link updates automatically — nothing else needs editing.
+Every value here is a real, live URL already — this is the one file to edit
+whenever a form link changes or expires. Update the string and every
+button/card/icon that uses that link updates automatically; nothing else
+needs editing.
 
 ### Adding, removing, or editing a Resource Hub link
 
@@ -101,6 +121,36 @@ add to `links.ts`, and change the `title`/`description`. To remove one, delete
 its object. The featured teal banner ("Winter 2026 Commuter Survey") and the
 "110 Weekend Service Information" row are written directly further down in the
 same file if you need to change their text.
+
+### Adding or removing a social media icon
+
+The footer's social icon row is defined in **`src/components/SocialLinks.astro`**
+as a list:
+
+```ts
+const socials = [
+  { label: "Instagram", href: links.instagram, kind: "icon", icon: "instagram" },
+  { label: "Discord", href: links.discord, kind: "icon", icon: "discord" },
+  { label: "X", href: links.twitter, kind: "text", text: "X" },
+  // ...
+];
+```
+
+Add or remove entries here to change which platforms show up. Platforms with
+a proper line-icon in `Icon.astro` (currently Instagram and Discord) use
+`kind: "icon"`; others fall back to a simple letter badge (`kind: "text"`) so
+we're not hand-drawing brand logos that could render wrong. The small
+"See our Linktree" link sits right below the social row directly in
+`Footer.astro`, for people who prefer that format.
+
+### Adding a report, press mention, or initiative to /our-work
+
+The `/our-work` page reads from **`src/data/our-work.ts`**, which exports
+three lists: `initiatives`, `reports`, and `press`. Add a new entry to the
+relevant array (matching the shape of the existing ones — `title`, `href`,
+and either `date` or `description`) and it shows up on the page automatically.
+The list order is the display order, so put newer entries wherever you'd like
+them to appear.
 
 ### Editing text/copy
 
