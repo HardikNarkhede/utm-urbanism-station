@@ -1,0 +1,56 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/logo.png";
+import { links } from "../data/links";
+
+const navItems = [
+  { label: "Our Story", href: "#our-story" },
+  { label: "Missions", href: "#focus-areas" },
+  { label: "Community", href: "#community" },
+  { label: "Merch", href: "#merch" },
+];
+---
+
+<header class="sticky top-0 z-50 border-b border-charcoal/10 bg-cream/95 backdrop-blur">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+    <a href="#top" class="flex items-center gap-2 font-bold">
+      <Image src={logo} alt="UTM Urbanism Club logo" width={80} height={80} class="size-9" />
+      UTM Urbanism
+    </a>
+
+    <nav class="hidden items-center gap-8 text-sm font-medium text-charcoal/80 md:flex">
+      {navItems.map((item) => (
+        <a href={item.href} class="transition-colors hover:text-charcoal">
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a
+        href={links.joinUs}
+        class="rounded-full bg-orange px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-orange/90"
+      >
+        Join Us
+      </a>
+
+      <details class="relative md:hidden">
+        <summary
+          class="flex size-9 cursor-pointer list-none items-center justify-center rounded-full ring-1 ring-charcoal/10 [&::-webkit-details-marker]:hidden"
+          aria-label="Open menu"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="size-5">
+            <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </summary>
+        <nav class="absolute right-0 top-12 flex w-48 flex-col gap-1 rounded-2xl border border-charcoal/10 bg-white p-3 text-sm font-medium text-charcoal/80 shadow-lg">
+          {navItems.map((item) => (
+            <a href={item.href} class="rounded-lg px-3 py-2 transition-colors hover:bg-cream">
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>

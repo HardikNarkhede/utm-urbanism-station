@@ -1,0 +1,28 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/logo.png";
+---
+
+<footer class="relative overflow-hidden bg-charcoal text-white">
+  <div class="mx-auto max-w-6xl px-6 py-14">
+    <div class="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+      <div class="flex items-center gap-3">
+        <Image src={logo} alt="UTM Urbanism Club logo" width={80} height={80} class="size-10" />
+        <span class="text-lg font-bold">UTM Urbanism Club</span>
+      </div>
+      <a href="#" class="text-sm text-white/60 transition-colors hover:text-white">Privacy Policy</a>
+    </div>
+
+    <p class="mt-6 max-w-md text-sm text-white/60">
+      Fighting for a more walkable, transit-oriented, and sustainable Mississauga. Built by
+      students, for the community.
+    </p>
+  </div>
+
+  <div class="flex h-2">
+    <span class="flex-1 bg-maroon"></span>
+    <span class="flex-1 bg-orange"></span>
+    <span class="flex-1 bg-gold"></span>
+    <span class="flex-1 bg-teal"></span>
+  </div>
+</footer>

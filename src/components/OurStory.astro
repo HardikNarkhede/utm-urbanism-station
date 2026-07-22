@@ -1,0 +1,35 @@
+---
+import Icon from "./Icon.astro";
+---
+
+<section id="our-story" class="bg-white">
+  <div class="mx-auto max-w-6xl px-6 py-16">
+    <div class="mb-6 flex items-center gap-3">
+      <span class="flex size-8 items-center justify-center rounded-full bg-maroon text-white">
+        <Icon name="megaphone" class="size-4" />
+      </span>
+      <h2 class="text-lg font-bold text-charcoal">Our Story</h2>
+    </div>
+
+    <div class="relative overflow-hidden rounded-2xl border border-charcoal/10 bg-cream/40 px-8 py-10">
+      <div class="max-w-2xl space-y-4 text-charcoal/80">
+        <p>
+          Founded by passionate students, the UTM Urbanism Club is a grassroots organization
+          dedicated to improving the urban experience for everyone at the University of Toronto
+          Mississauga.
+        </p>
+        <p>
+          We saw a need for better advocacy regarding transit reliability, safe walking
+          infrastructure, and sustainable city planning. From surveying commuters to speaking
+          directly to the Mississauga City Council, our mission is to ensure student voices are
+          heard in the ongoing development of our city.
+        </p>
+      </div>
+
+      <Icon
+        name="map"
+        class="pointer-events-none absolute -right-6 -bottom-6 size-32 text-charcoal/5 sm:size-40"
+      />
+    </div>
+  </div>
+</section>

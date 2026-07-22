@@ -1,0 +1,46 @@
+---
+import { Image } from "astro:assets";
+import Icon from "./Icon.astro";
+import clubPhoto from "../assets/club-photo.png";
+import { links } from "../data/links";
+---
+
+<section id="top" class="bg-white">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 md:grid-cols-2 md:py-28">
+    <div>
+      <h1 class="text-4xl font-extrabold leading-tight text-charcoal sm:text-5xl">
+        Improving Public Transit &amp; City Living for Students.
+      </h1>
+      <p class="mt-6 max-w-md text-lg text-charcoal/70">
+        Dedicated to urbanism, walkability, and fighting for better transit at UTM and across
+        Mississauga. We believe in cities built for people.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-4">
+        <a
+          href="#resources"
+          class="rounded-full bg-teal px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-teal-dark"
+        >
+          Access Resource Hub
+        </a>
+        <a
+          href={links.discord}
+          class="flex items-center gap-2 rounded-full border border-charcoal/15 px-6 py-3 text-sm font-semibold text-charcoal transition-colors hover:bg-charcoal/5"
+        >
+          <Icon name="discord" class="size-4" />
+          Join Discord
+        </a>
+      </div>
+    </div>
+
+    <div class="flex justify-center md:justify-end">
+      <Image
+        src={clubPhoto}
+        alt="UTM Urbanism Club members on the CCT staircase, wearing club t-shirts with transit and urbanism jokes"
+        width={640}
+        height={640}
+        class="size-64 rounded-full object-cover ring-1 ring-charcoal/10 sm:size-80"
+      />
+    </div>
+  </div>
+</section>
