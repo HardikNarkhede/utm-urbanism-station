@@ -1,0 +1,23 @@
+---
+import Icon from "./Icon.astro";
+import { links } from "../data/links";
+---
+
+<div id="tattle" class="rounded-2xl border-l-4 border-gold bg-white p-8 shadow-sm ring-1 ring-charcoal/5">
+  <span class="inline-flex items-center gap-2 rounded-full bg-gold px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">
+    <Icon name="message-circle" class="size-3.5" />
+    Anonymous
+  </span>
+  <h3 class="mt-4 text-xl font-extrabold text-charcoal">Tattle to the President</h3>
+  <p class="mt-3 text-sm text-charcoal/70">
+    Seen a transit or campus safety issue you want us to know about? Send it in anonymously
+    and it goes straight to our president.
+  </p>
+
+  <a
+    href={links.tattlePresident}
+    class="mt-6 inline-block rounded-full bg-gold px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-gold/90"
+  >
+    Send Feedback
+  </a>
+</div>

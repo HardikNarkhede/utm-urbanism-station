@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import clubPhoto from "../assets/club-photo.png";
+import Icon from "./Icon.astro";
 ---
 
 <section id="top" class="bg-white">
@@ -16,10 +17,11 @@ import clubPhoto from "../assets/club-photo.png";
 
       <div class="mt-8 flex flex-wrap items-center gap-4">
         <a
-          href="#resources"
-          class="rounded-full bg-teal px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-teal-dark"
+          href="/ongoing"
+          class="flex items-center gap-2 rounded-full bg-teal px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-teal-dark"
         >
-          Access Resource Hub
+          <Icon name="metro-arrow" class="size-4" />
+          See What's Ongoing
         </a>
       </div>
     </div>

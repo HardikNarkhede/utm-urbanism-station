@@ -1,0 +1,58 @@
+---
+import Icon from "./Icon.astro";
+
+const wins = [
+  {
+    icon: "bar-chart",
+    title: "Started with a Survey",
+    description:
+      "Our very first move was surveying students to find real transit pain points — a habit that's grown into the commuter survey reports we now publish every term.",
+    accent: "border-maroon",
+    iconBg: "bg-maroon",
+  },
+  {
+    icon: "check",
+    title: "Secured a U-Pass Commitment",
+    description:
+      "After flagging that students shut out of Ontario's One Fare program were losing about $1,600 a year, we got transit staff to commit to improving the digital U-Pass system.",
+    accent: "border-orange",
+    iconBg: "bg-orange",
+  },
+  {
+    icon: "metro-arrow",
+    title: "Pushed for Better Routes",
+    description:
+      "From day one we've lobbied MiWay and the city for shorter wait times, longer buses, and more reliable service on the routes students actually rely on.",
+    accent: "border-gold",
+    iconBg: "bg-gold",
+  },
+  {
+    icon: "map",
+    title: "A Faster Cut Through the City",
+    description:
+      "In September 2024, MiWay launched the 126 Burnhamthorpe Express, running UTM straight to Kipling Station along Burnhamthorpe — one of Mississauga's busiest corridors, and a stretch a lot of commuters already pass through. It's the kind of change we and partners like UTMSU's Transit Advocating Party keep pushing for, and we're still watching for longer service hours.",
+    accent: "border-teal",
+    iconBg: "bg-teal",
+  },
+] as const;
+---
+
+<section class="bg-white">
+  <div class="mx-auto max-w-6xl px-6 pb-16">
+    <h2 class="mb-8 inline-block border-b-2 border-orange pb-2 text-sm font-bold uppercase tracking-wide text-charcoal">
+      Wins So Far
+    </h2>
+
+    <div class="grid gap-6 md:grid-cols-4">
+      {wins.map((win) => (
+        <div class={`rounded-2xl border-t-4 bg-white p-6 shadow-sm ring-1 ring-charcoal/5 ${win.accent}`}>
+          <span class={`flex size-10 items-center justify-center rounded-xl text-white ${win.iconBg}`}>
+            <Icon name={win.icon} class="size-5" />
+          </span>
+          <h3 class="mt-4 font-bold text-charcoal">{win.title}</h3>
+          <p class="mt-2 text-sm text-charcoal/70">{win.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

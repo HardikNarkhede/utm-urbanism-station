@@ -1,0 +1,43 @@
+---
+import Icon from "./Icon.astro";
+import { links } from "../data/links";
+---
+
+<section id="community" class="bg-white">
+  <div class="mx-auto max-w-6xl px-6 py-8">
+    <div class="rounded-2xl bg-cream p-8">
+      <span class="inline-block rounded-full bg-maroon px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">
+        Vibrant Community
+      </span>
+      <h3 class="mt-4 text-2xl font-extrabold text-charcoal">Join 250+ Fellow Urbanists</h3>
+      <p class="mt-3 max-w-md text-charcoal/70">
+        Whether you want to vent about ghost buses, help plan our next advocacy campaign, or just
+        hang out, our socials are the beating heart of our club.
+      </p>
+
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a
+          href={links.instagram}
+          class="flex items-center gap-2 rounded-full bg-charcoal px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-charcoal/90"
+        >
+          <Icon name="instagram" class="size-4" />
+          Follow on Instagram
+        </a>
+        <a
+          href={links.discord}
+          class="flex items-center gap-2 rounded-full bg-charcoal px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-charcoal/90"
+        >
+          <Icon name="discord" class="size-4" />
+          Join our Discord
+        </a>
+        <a
+          href={links.ccrVolunteer}
+          class="flex items-center gap-2 rounded-full border border-teal/40 bg-white px-5 py-2.5 text-sm font-semibold text-teal-dark transition-colors hover:bg-teal/10"
+        >
+          <Icon name="user-plus" class="size-4" />
+          Become a CCR Volunteer
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

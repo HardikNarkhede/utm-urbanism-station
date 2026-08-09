@@ -3,15 +3,13 @@ import { Image } from "astro:assets";
 import logo from "../assets/logo.png";
 import { links } from "../data/links";
 
-// in-page anchors (scroll the homepage) vs. actual pages — kept separate so
-// the nav can visually distinguish "jump to a section" from "go to a page"
-const sectionLinks = [
-  { label: "Our Story", href: "/#our-story" },
-  { label: "Missions", href: "/#focus-areas" },
-  { label: "Community", href: "/#community" },
-  { label: "Merch", href: "/#merch" },
+const pageLinks = [
+  { label: "Home", href: "/" },
+  { label: "Ongoing", href: "/ongoing" },
+  { label: "Our Work", href: "/our-work" },
+  { label: "About Us", href: "/about" },
 ];
-const pageLinks = [{ label: "Our Work", href: "/our-work" }];
+const currentPath = Astro.url.pathname;
 ---
 
 <header class="sticky top-0 z-50 border-b border-charcoal/10 bg-cream/95 backdrop-blur">
@@ -22,14 +20,16 @@ const pageLinks = [{ label: "Our Work", href: "/our-work" }];
     </a>
 
     <nav class="hidden items-center gap-8 text-sm font-medium text-charcoal/80 md:flex">
-      {sectionLinks.map((item) => (
-        <a href={item.href} class="transition-colors hover:text-charcoal">
-          {item.label}
-        </a>
-      ))}
-      <span class="h-5 w-px bg-charcoal/15"></span>
       {pageLinks.map((item) => (
-        <a href={item.href} class="transition-colors hover:text-charcoal">
+        <a
+          href={item.href}
+          aria-current={currentPath === item.href ? "page" : undefined}
+          class={`border-b-2 py-1 transition-colors hover:text-charcoal ${
+            currentPath === item.href
+              ? "border-orange font-bold text-charcoal"
+              : "border-transparent"
+          }`}
+        >
           {item.label}
         </a>
       ))}
@@ -53,14 +53,14 @@ const pageLinks = [{ label: "Our Work", href: "/our-work" }];
           </svg>
         </summary>
         <nav class="absolute right-0 top-12 flex w-48 flex-col gap-1 rounded-2xl border border-charcoal/10 bg-white p-3 text-sm font-medium text-charcoal/80 shadow-lg">
-          {sectionLinks.map((item) => (
-            <a href={item.href} class="rounded-lg px-3 py-2 transition-colors hover:bg-cream">
-              {item.label}
-            </a>
-          ))}
-          <hr class="my-1 border-charcoal/10" />
           {pageLinks.map((item) => (
-            <a href={item.href} class="rounded-lg px-3 py-2 transition-colors hover:bg-cream">
+            <a
+              href={item.href}
+              aria-current={currentPath === item.href ? "page" : undefined}
+              class={`rounded-lg px-3 py-2 transition-colors hover:bg-cream ${
+                currentPath === item.href ? "bg-cream font-bold text-charcoal" : ""
+              }`}
+            >
               {item.label}
             </a>
           ))}
