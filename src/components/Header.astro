@@ -3,18 +3,19 @@ import { Image } from "astro:assets";
 import logo from "../assets/logo.png";
 import { links } from "../data/links";
 
+const base = import.meta.env.BASE_URL;
 const pageLinks = [
-  { label: "Home", href: "/" },
-  { label: "Ongoing", href: "/ongoing" },
-  { label: "Our Work", href: "/our-work" },
-  { label: "About Us", href: "/about" },
+  { label: "Home", href: base },
+  { label: "Ongoing", href: `${base}ongoing` },
+  { label: "Our Work", href: `${base}our-work` },
+  { label: "About Us", href: `${base}about` },
 ];
 const currentPath = Astro.url.pathname;
 ---
 
 <header class="sticky top-0 z-50 border-b border-charcoal/10 bg-cream/95 backdrop-blur">
   <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-    <a href="/" class="flex items-center gap-2 font-bold">
+    <a href={base} class="flex items-center gap-2 font-bold">
       <Image src={logo} alt="UTM Urbanism Club logo" width={80} height={80} class="size-9" />
       UTM Urbanism
     </a>

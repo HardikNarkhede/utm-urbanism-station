@@ -17,7 +17,7 @@ import Icon from "./Icon.astro";
 
       <div class="mt-8 flex flex-wrap items-center gap-4">
         <a
-          href="/ongoing"
+          href={`${import.meta.env.BASE_URL}ongoing`}
           class="flex items-center gap-2 rounded-full bg-teal px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-teal-dark"
         >
           <Icon name="metro-arrow" class="size-4" />

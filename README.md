@@ -116,6 +116,12 @@ Change a color code there and it updates everywhere that color is used.
 
 ## Publishing
 
-`npm run build` generates the finished site into a `dist/` folder, which is
-what actually gets hosted online. Whoever manages hosting (Vercel, Netlify,
-etc.) usually handles this step automatically whenever changes are pushed.
+The site is hosted on GitHub Pages at
+`https://hardiknarkhede.github.io/utm-urbanism-station/`. Publishing is
+automatic — every time changes land on the `main` branch, a GitHub Action
+builds the site and updates the live page for you. You don't need to run any
+commands yourself; just get your changes into `main` (ask whoever manages the
+repo if you're not sure how) and wait a minute or two.
+
+You can watch a deploy's progress, or manually re-run one, from the
+repo's "Actions" tab on GitHub.
