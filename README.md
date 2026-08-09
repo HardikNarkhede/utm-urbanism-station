@@ -125,3 +125,33 @@ repo if you're not sure how) and wait a minute or two.
 
 You can watch a deploy's progress, or manually re-run one, from the
 repo's "Actions" tab on GitHub.
+
+## Next steps: adding a custom domain
+
+Right now the site lives at the free GitHub URL above. If we buy a real
+domain (e.g. through GoDaddy) later, here's the rough plan:
+
+1. **Buy the domain.**
+2. **Point it at GitHub Pages in the registrar's DNS settings**:
+   - Apex domain (e.g. `utmurbanism.ca`): four `A` records pointing to
+     GitHub's IPs — `185.199.108.153`, `185.199.109.153`,
+     `185.199.110.153`, `185.199.111.153`.
+   - `www` subdomain: a `CNAME` record pointing to
+     `hardiknarkhede.github.io`.
+3. **Add the domain in GitHub**: repo → Settings → Pages → Custom domain.
+4. **Code changes needed in this repo** (ask whoever's handling the dev
+   work to do this part):
+   - Add a `public/CNAME` file containing just the domain name, so it
+     survives every automated deploy instead of getting wiped out.
+   - In `astro.config.mjs`, change `base` back to `/` (or remove it) and
+     update `site` to the new domain — the site currently lives at a
+     sub-path (`/utm-urbanism-station/`) which a custom domain won't need.
+   - Double-check the nav bar, homepage button, and favicon links still
+     point to the right place after that change (they're written to
+     automatically follow whatever `base` is set to, but worth a look).
+5. **Wait for DNS to propagate and GitHub to issue an HTTPS certificate.**
+   Usually live within an hour or two; can occasionally take up to 24
+   hours. Then turn on "Enforce HTTPS" in the Pages settings.
+
+Total hands-on effort is small (~20–30 minutes across buying the domain,
+DNS, and the code change) — most of the time is just waiting.
