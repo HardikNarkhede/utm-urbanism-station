@@ -63,7 +63,9 @@ src/
 
 Open **`src/data/links.ts`**. Every external link the site uses is listed
 there with a short comment saying what it's for. Change the text between the
-quotes and save — every button using that link updates automatically.
+quotes and save — every button using that link updates automatically. All of
+these links (Discord, Google Forms, socials, survey reports, press) open in a
+new tab, so visitors never lose their place on the site.
 
 ### Change wording on a page
 
@@ -131,6 +133,10 @@ repo's "Actions" tab on GitHub.
 Right now the site lives at the free GitHub URL above. If we buy a real
 domain (e.g. through GoDaddy) later, here's the rough plan:
 
+0. **Before doing anything else, check the CCR volunteer form link
+   (`links.ccrVolunteer` in `src/data/links.ts`) is still the right one for
+   the current year.** It's a Google Form tied to a specific term/year, and
+   it's easy to forget to refresh while focused on the domain move.
 1. **Buy the domain.**
 2. **Point it at GitHub Pages in the registrar's DNS settings**:
    - Apex domain (e.g. `utmurbanism.ca`): four `A` records pointing to
