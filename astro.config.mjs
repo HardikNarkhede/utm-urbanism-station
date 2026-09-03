@@ -5,8 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://hardiknarkhede.github.io',
-  base: '/utm-urbanism-station/',
+  site: 'https://utmurbanism.ca',
   vite: {
     plugins: [tailwindcss()]
   }
