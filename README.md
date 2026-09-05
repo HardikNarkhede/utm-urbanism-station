@@ -20,9 +20,10 @@ publish them.
 
 - **Home** (`/`) — the intro, our focus areas, and the community callout
   (Discord, Instagram, CCR volunteering).
-- **Ongoing** (`/ongoing`) — what's happening right now: active initiatives,
-  exec/associate team applications (currently a "coming soon" placeholder),
-  and the anonymous "Tattle to the President" feedback form.
+- **Ongoing** (`/ongoing`) — what's happening right now, with a hand-maintained
+  "Last updated" date near the top. Currently shows the exec/associate team
+  applications card. The "Ongoing Initiatives" list and the anonymous "Tattle
+  to the President" feedback form are temporarily commented out (see below).
 - **Our Work** (`/our-work`) — a record of past survey reports and press
   coverage. This is the history/portfolio page — nothing current lives here,
   that's what Ongoing is for.
@@ -46,7 +47,7 @@ src/
     FocusAreas.astro        the 3 cards on Home ("Commuter Surveys" etc.)
     Community.astro          the Discord/Instagram/CCR callout on Home
     JoinOurTeam.astro         "Exec & Associate Applications" card on Ongoing
-    TattleToPresident.astro    the anonymous feedback card on Ongoing
+    TattleToPresident.astro    the anonymous feedback card (temporarily hidden from Ongoing)
     OurStory.astro              the founding-story text on About Us
     Wins.astro                   the "Wins So Far" cards on About Us
     Icon.astro                    shared component for all the small icons
@@ -74,12 +75,25 @@ and edit the plain text inside the file. Headlines and paragraphs are easy to
 spot — they're just sentences sitting between HTML-style tags. You don't need
 to touch anything else on the line, just the words.
 
+### Update the "Last updated" date on Ongoing
+
+Open **`src/pages/ongoing.astro`**. Near the top is a line like
+`const LAST_UPDATED = "2026-09-05";`. Change it to today's date in
+`YYYY-MM-DD` form whenever you make a meaningful change to the Ongoing page,
+and the date shown to visitors updates automatically. It's manual on purpose —
+bump it when *you* decide the page changed, not on every tiny tweak.
+
 ### Add a survey report, press mention, or initiative
 
 Open **`src/data/our-work.ts`**. It has three lists: `initiatives` (shows on
 Ongoing), `reports`, and `press` (both show on Our Work). Copy an existing
 entry, paste it into the list, and update the title/link/date. It'll appear
 on the site automatically — newest entries usually go at the top.
+
+Note: the `initiatives` list and its section on Ongoing (plus the "Tattle to
+the President" card) are currently commented out. To bring them back,
+un-comment the marked blocks in `src/data/our-work.ts` and
+`src/pages/ongoing.astro`.
 
 ### Add a "win" to the About Us page
 

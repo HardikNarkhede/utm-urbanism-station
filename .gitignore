@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # local handoff/context notes — not meant for the repo
 NORTHSTAR.md
+
+# Claude Code local settings
+.claude/settings.local.json

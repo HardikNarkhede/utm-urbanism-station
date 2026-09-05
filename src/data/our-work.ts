@@ -1,11 +1,12 @@
 import { links } from "./links";
 
 export const initiatives = [
-  {
-    title: "Desired Paths Initiative",
-    description: "Help us map informal walking paths across campus that should be proper sidewalks.",
-    href: links.desiredPaths,
-  },
+  // Temporarily hidden
+  // {
+  //   title: "Desired Paths Initiative",
+  //   description: "Help us map informal walking paths across campus that should be proper sidewalks.",
+  //   href: links.desiredPaths,
+  // },
 ];
 
 export const reports = [

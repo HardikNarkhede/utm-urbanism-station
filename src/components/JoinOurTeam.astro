@@ -1,18 +1,27 @@
 ---
 import Icon from "./Icon.astro";
+import { links } from "../data/links";
 ---
 
-<div id="join-our-team" class="rounded-2xl border-l-4 border-orange bg-cream/40 p-8 ring-1 ring-charcoal/5">
-  <span class="inline-flex items-center gap-2 rounded-full bg-orange px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">
-    <Icon name="user-plus" class="size-3.5" />
-    Coming Soon
-  </span>
+<a
+  id="join-our-team"
+  href={links.execApplications}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="group block rounded-2xl border-l-4 border-maroon bg-cream/40 p-8 ring-1 ring-charcoal/5 transition-colors hover:bg-cream/70"
+>
+  <div class="flex items-start justify-between gap-4">
+    <span class="inline-flex items-center gap-2 rounded-full bg-maroon px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">
+      <Icon name="user-plus" class="size-3.5" />
+      Now Open
+    </span>
+    <Icon
+      name="external-link"
+      class="size-4 shrink-0 text-charcoal/40 transition-colors group-hover:text-charcoal/70"
+    />
+  </div>
   <h3 class="mt-4 text-xl font-extrabold text-charcoal">Exec &amp; Associate Applications</h3>
   <p class="mt-3 text-sm text-charcoal/70">
-    Because having more cool urbanists > just one more another lane. 
-    We open exec and associate applications each year before the school
-    year starts. 
-    Nothing's open yet, check back soon. Follow our socials for the
-    announcement.
+    Because having more cool urbanists > just one more another lane.
   </p>
-</div>
+</a>

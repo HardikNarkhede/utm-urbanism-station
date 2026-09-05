@@ -1,6 +1,7 @@
 export const links = {
   discord: "https://discord.gg/NBcMDuxQ6f",
   joinUs: "https://forms.gle/QDFfYLr9uacmciyi7",
+  execApplications: "https://forms.gle/xLCDwJixTJBFANsN9",
   ccrVolunteer: "https://forms.gle/bDoZxeNyTUUkueGM7",
   tattlePresident:
     "https://docs.google.com/forms/d/e/1FAIpQLScVbMvGEc_5rAAfsnJxN21Nk7RHRg4l-k4i_uZiSgsUPuGndQ/viewform",
