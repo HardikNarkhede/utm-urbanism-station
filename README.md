@@ -93,7 +93,9 @@ on the site automatically — newest entries usually go at the top.
 Note: the `initiatives` list and its section on Ongoing (plus the "Tattle to
 the President" card) are currently commented out. To bring them back,
 un-comment the marked blocks in `src/data/our-work.ts` and
-`src/pages/ongoing.astro`.
+`src/pages/ongoing.astro`. While they're hidden, the Ongoing page shows just
+the applications card in a narrow single column; if you restore Tattle you may
+want to put the two cards back in a two-column grid.
 
 ### Add a "win" to the About Us page
 
