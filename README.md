@@ -21,9 +21,9 @@ publish them.
 - **Home** (`/`) — the intro, our focus areas, and the community callout
   (Discord, Instagram, CCR volunteering).
 - **Ongoing** (`/ongoing`) — what's happening right now, with a hand-maintained
-  "Last updated" date near the top. Currently shows the exec/associate team
-  applications card. The "Ongoing Initiatives" list and the anonymous "Tattle
-  to the President" feedback form are temporarily commented out (see below).
+  "Last updated" date near the top. The exec/associate team
+  applications card, the "Ongoing Initiatives" list, and the anonymous "Tattle
+  to the President" feedback form are all temporarily commented out (see below).
 - **Our Work** (`/our-work`) — a record of past survey reports and press
   coverage. This is the history/portfolio page — nothing current lives here,
   that's what Ongoing is for.
@@ -46,7 +46,7 @@ src/
     Hero.astro              homepage intro + photo
     FocusAreas.astro        the 3 cards on Home ("Commuter Surveys" etc.)
     Community.astro          the Discord/Instagram/CCR callout on Home
-    JoinOurTeam.astro         "Exec & Associate Applications" card on Ongoing
+    JoinOurTeam.astro         "Exec & Associate Applications" card (temporarily hidden from Ongoing)
     TattleToPresident.astro    the anonymous feedback card (temporarily hidden from Ongoing)
     OurStory.astro              the founding-story text on About Us
     Wins.astro                   the "Wins So Far" cards on About Us
@@ -93,9 +93,9 @@ on the site automatically — newest entries usually go at the top.
 Note: the `initiatives` list and its section on Ongoing (plus the "Tattle to
 the President" card) are currently commented out. To bring them back,
 un-comment the marked blocks in `src/data/our-work.ts` and
-`src/pages/ongoing.astro`. While they're hidden, the Ongoing page shows just
-the applications card in a narrow single column; if you restore Tattle you may
-want to put the two cards back in a two-column grid.
+`src/pages/ongoing.astro`. The applications card (`JoinOurTeam`) is hidden the
+same way: un-comment its import and the marked block in that file to restore it.
+While everything is hidden, the Ongoing page shows just its heading.
 
 ### Add a "win" to the About Us page
 
