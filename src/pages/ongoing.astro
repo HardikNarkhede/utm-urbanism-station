@@ -149,10 +149,10 @@ const lastUpdated = new Date(`${LAST_UPDATED}T00:00:00`).toLocaleDateString("en-
           href="https://metrolinxresearch.qualtrics.com/jfe/form/SV_0dMdRubjvrpUqay"
           target="_blank"
           rel="noopener noreferrer"
-          class="mt-6 flex items-center gap-5 rounded-2xl bg-white px-6 py-5 shadow-sm ring-1 ring-charcoal/5 transition-colors hover:bg-cream/40"
+          class="mt-6 flex flex-col items-start gap-3 rounded-2xl bg-white px-6 py-5 shadow-sm ring-1 ring-charcoal/5 transition-colors hover:bg-cream/40 sm:flex-row sm:items-center sm:gap-5"
         >
-          <Image src={metrolinxLogo} alt="Metrolinx" class="h-8 w-auto shrink-0" />
-          <span>
+          <Image src={metrolinxLogo} alt="Metrolinx" class="h-8 w-auto max-w-[200px] shrink-0" />
+          <span class="min-w-0">
             <span class="block font-bold text-charcoal">Mississauga Transitway Survey</span>
             <span class="block text-sm text-charcoal/60">
               Metrolinx is asking riders for feedback on the Transitway, the most
