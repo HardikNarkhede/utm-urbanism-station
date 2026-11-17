@@ -7,6 +7,7 @@ import { Image } from "astro:assets";
 import muiInfoSession from "../assets/mui-info-session.png";
 import clubLunches from "../assets/club-lunches.png";
 import transitMuseumTrip from "../assets/transit-museum-field-trip.jpg";
+import transitwaySurvey from "../assets/transitway-survey.png";
 // Temporarily hidden
 // import JoinOurTeam from "../components/JoinOurTeam.astro";
 // import TattleToPresident from "../components/TattleToPresident.astro";
@@ -141,6 +142,40 @@ const lastUpdated = new Date(`${LAST_UPDATED}T00:00:00`).toLocaleDateString("en-
               class="mt-6 ml-5 inline-block text-sm font-semibold text-charcoal/70 underline transition-colors hover:text-charcoal"
             >
               See the Instagram post
+            </a>
+          </div>
+        </div>
+        <div class="mt-6 grid overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-charcoal/5 md:grid-cols-[300px_1fr]">
+          <Image
+            src={transitwaySurvey}
+            alt="Mississauga Transitway Survey: Metrolinx is asking riders for feedback on the Transitway"
+            class="h-full w-full object-cover"
+          />
+          <div class="p-6 md:p-8">
+            <span class="inline-block rounded-full bg-gold px-3 py-1 text-xs font-bold uppercase text-charcoal">
+              Have your say
+            </span>
+            <h3 class="mt-4 text-2xl font-extrabold text-charcoal">
+              Mississauga Transitway Survey
+            </h3>
+            <p class="mt-3 max-w-xl text-charcoal/70">
+              Metrolinx is asking riders about their experience using the Mississauga
+              Transitway, the most underused piece of transit infrastructure in the
+              city. Your feedback will guide future improvements and help create a
+              better experience for riders.
+            </p>
+            <ul class="mt-5 space-y-1 text-sm font-medium text-charcoal/80">
+              <li>Run by Metrolinx</li>
+              <li>Takes about 5 to 6 minutes</li>
+              <li>Open now, no closing date listed</li>
+            </ul>
+            <a
+              href="https://metrolinxresearch.qualtrics.com/jfe/form/SV_0dMdRubjvrpUqay"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-6 inline-block rounded-full bg-orange px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-orange/90"
+            >
+              Take the survey
             </a>
           </div>
         </div>
