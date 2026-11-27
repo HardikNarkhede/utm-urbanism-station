@@ -6,7 +6,6 @@ import Icon from "../components/Icon.astro";
 import { Image } from "astro:assets";
 import clubLunches from "../assets/club-lunches.png";
 import transitMuseumTrip from "../assets/transit-museum-field-trip.jpg";
-import urbanismTrivia from "../assets/urbanism-trivia.png";
 import metrolinxLogo from "../assets/metrolinx-logo.png";
 // Temporarily hidden
 // import JoinOurTeam from "../components/JoinOurTeam.astro";
@@ -80,31 +79,6 @@ const lastUpdated = new Date(`${LAST_UPDATED}T00:00:00`).toLocaleDateString("en-
           </div>
         </div>
                 <div class="mt-6 grid overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-charcoal/5 md:grid-cols-[300px_1fr]">
-          <Image
-            src={urbanismTrivia}
-            alt="Urbanism Trivia poster: Wednesday December 2, 1:15 to 2:30pm, Student Centre Conference Room. Street Smarts, Literally."
-            class="h-full w-full object-cover"
-          />
-          <div class="p-6 md:p-8">
-            <span class="inline-block rounded-full bg-gold px-3 py-1 text-xs font-bold uppercase text-charcoal">
-              Street Smarts, Literally
-            </span>
-            <h3 class="mt-4 text-2xl font-extrabold text-charcoal">
-              Urbanism Trivia
-            </h3>
-            <p class="mt-3 max-w-xl text-charcoal/70">
-              Think you know your cities? Join UTM Urbanism for an afternoon of trivia
-              on transit, planning, and the places we live. Bring your best city
-              knowledge and compete with fellow students.
-            </p>
-            <ul class="mt-5 space-y-1 text-sm font-medium text-charcoal/80">
-              <li>Wednesday, December 2, 2026</li>
-              <li>1:15 to 2:30pm</li>
-              <li>Student Centre Conference Room</li>
-            </ul>
-          </div>
-        </div>
-<div class="mt-6 grid overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-charcoal/5 md:grid-cols-[300px_1fr]">
           <Image
             src={clubLunches}
             alt="Club Lunches poster: Tuesday November 17, 1 to 2pm at DH High Chairs; Wednesday November 25, 1 to 2pm at KN 112, free pizza sponsored by MUI; Friday December 4, 2 to 3pm at DH High Chairs"
