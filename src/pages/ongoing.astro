@@ -6,7 +6,6 @@ import Icon from "../components/Icon.astro";
 import { Image } from "astro:assets";
 import clubLunches from "../assets/club-lunches.png";
 import transitMuseumTrip from "../assets/transit-museum-field-trip.jpg";
-import metrolinxLogo from "../assets/metrolinx-logo.png";
 // Temporarily hidden
 // import JoinOurTeam from "../components/JoinOurTeam.astro";
 // import TattleToPresident from "../components/TattleToPresident.astro";
@@ -14,7 +13,7 @@ import metrolinxLogo from "../assets/metrolinx-logo.png";
 
 // Bump this by hand (YYYY-MM-DD) whenever the Ongoing page content meaningfully
 // changes. It's just a developer-maintained date, not tied to git or commits.
-const LAST_UPDATED = "2026-11-27";
+const LAST_UPDATED = "2026-11-28";
 const lastUpdated = new Date(`${LAST_UPDATED}T00:00:00`).toLocaleDateString("en-US", {
   year: "numeric",
   month: "long",
@@ -111,23 +110,6 @@ const lastUpdated = new Date(`${LAST_UPDATED}T00:00:00`).toLocaleDateString("en-
             </a>
           </div>
         </div>
-        <a
-          href="https://metrolinxresearch.qualtrics.com/jfe/form/SV_0dMdRubjvrpUqay"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="mt-6 flex flex-col items-start gap-3 rounded-2xl bg-white px-6 py-5 shadow-sm ring-1 ring-charcoal/5 transition-colors hover:bg-cream/40 sm:flex-row sm:items-center sm:gap-5"
-        >
-          <Image src={metrolinxLogo} alt="Metrolinx" class="h-8 w-auto max-w-[200px] shrink-0" />
-          <span class="min-w-0">
-            <span class="block font-bold text-charcoal">Mississauga Transitway Survey</span>
-            <span class="block text-sm text-charcoal/60">
-              Metrolinx is asking riders for feedback on the Transitway, the most
-              underused transit infrastructure in the city. Have your say: it takes
-              about 5 to 6 minutes.
-            </span>
-          </span>
-          <Icon name="external-link" class="ml-auto size-4 shrink-0 text-charcoal/40" />
-        </a>
       </section>
 
       {/* Temporarily hidden
