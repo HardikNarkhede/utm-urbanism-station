@@ -1,11 +1,14 @@
 ---
+import { Image } from "astro:assets";
 import Icon from "./Icon.astro";
+import tablingPhoto from "../assets/tabling-2026.jpg";
 import { links } from "../data/links";
 ---
 
 <section id="community" class="bg-white">
   <div class="mx-auto max-w-6xl px-6 py-8">
-    <div class="rounded-2xl bg-cream p-8">
+    <div class="grid items-center gap-8 rounded-2xl bg-cream p-8 md:grid-cols-[1fr_300px]">
+      <div>
       <span class="inline-block rounded-full bg-maroon px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">
         Vibrant Community
       </span>
@@ -44,6 +47,12 @@ import { links } from "../data/links";
           Become a CCR Volunteer
         </a>
       </div>
+      </div>
+      <Image
+        src={tablingPhoto}
+        alt="UTM Urbanism Club tabling on campus: club banner, display board, and a table with flyers"
+        class="h-full max-h-96 w-full rounded-2xl object-cover ring-1 ring-charcoal/10"
+      />
     </div>
   </div>
 </section>
