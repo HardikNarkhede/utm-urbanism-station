@@ -6,7 +6,6 @@ import Icon from "../components/Icon.astro";
 import { Image } from "astro:assets";
 import clubLunches from "../assets/club-lunches.png";
 import transitMuseumTrip from "../assets/transit-museum-field-trip.jpg";
-import urbanismTrivia from "../assets/urbanism-trivia.png";
 // Temporarily hidden
 // import JoinOurTeam from "../components/JoinOurTeam.astro";
 // import TattleToPresident from "../components/TattleToPresident.astro";
@@ -14,7 +13,7 @@ import urbanismTrivia from "../assets/urbanism-trivia.png";
 
 // Bump this by hand (YYYY-MM-DD) whenever the Ongoing page content meaningfully
 // changes. It's just a developer-maintained date, not tied to git or commits.
-const LAST_UPDATED = "2026-11-30";
+const LAST_UPDATED = "2026-12-02";
 const lastUpdated = new Date(`${LAST_UPDATED}T00:00:00`).toLocaleDateString("en-US", {
   year: "numeric",
   month: "long",
@@ -36,40 +35,6 @@ const lastUpdated = new Date(`${LAST_UPDATED}T00:00:00`).toLocaleDateString("en-
         <h2 class="mb-6 inline-block border-b-2 border-orange pb-2 text-sm font-bold uppercase tracking-wide text-charcoal">
           Upcoming Events
         </h2>
-        <div class="grid overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-charcoal/5 md:grid-cols-[300px_1fr]">
-          <Image
-            src={urbanismTrivia}
-            alt="Urbanism Trivia poster: Wednesday December 2, 1:15 to 2:30pm, Student Centre Conference Room. Street Smarts, Literally."
-            class="h-full w-full object-cover"
-          />
-          <div class="p-6 md:p-8">
-            <span class="inline-block rounded-full bg-gold px-3 py-1 text-xs font-bold uppercase text-charcoal">
-              Street Smarts, Literally
-            </span>
-            <h3 class="mt-4 text-2xl font-extrabold text-charcoal">
-              Urbanism Trivia
-            </h3>
-            <p class="mt-3 max-w-xl text-charcoal/70">
-              Think you know your cities? Join UTM Urbanism for an afternoon of trivia
-              on transit, planning, and the places we live. Bring your best city
-              knowledge and compete with fellow students.
-            </p>
-            <ul class="mt-5 space-y-1 text-sm font-medium text-charcoal/80">
-              <li>Wednesday, December 2, 2026</li>
-              <li>1:15 to 2:30pm</li>
-              <li>Student Centre Conference Room</li>
-              <li>Just drop in, no signup needed</li>
-            </ul>
-            <a
-              href="https://www.instagram.com/p/DgYtPQdDl5w/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="mt-6 inline-block rounded-full bg-orange px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-orange/90"
-            >
-              See the Instagram post
-            </a>
-          </div>
-        </div>
 <div class="mt-6 grid overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-charcoal/5 md:grid-cols-[300px_1fr]">
           <Image
             src={clubLunches}
